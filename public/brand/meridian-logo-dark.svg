@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" fill="none">
+  <rect x="4" y="8" width="32" height="32" rx="8" fill="#7C3AED"/>
+  <path d="M12 32V16h3.5l4.5 7.5L24.5 16H28v16h-3.2v-9.5L20 30l-4.8-7.5V32H12z" fill="#FFFFFF"/>
+  <text x="46" y="31" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F9FAFB">Meridian</text>
+</svg>

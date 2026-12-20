@@ -1,0 +1,367 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* LIGHT THEME */
+  --bg-canvas:      #F6F7FA;
+  --bg-surface:     #FFFFFF;
+  --bg-elevated:    #FFFFFF;
+  --bg-hover:       #EEF0F5;
+  --bg-inset:       #F0F2F7;
+
+  --border-subtle:  #E3E6EE;
+  --border-strong:  #CBD0DC;
+
+  --text-primary:   #151821;
+  --text-secondary: #4B5468;
+  --text-muted:     #5F6980;
+
+  --accent:         #0F766E;   /* teal-700; white text passes AA */
+  --accent-hover:   #0D655E;
+  --accent-subtle:  rgba(15,118,110,0.10);
+  --on-accent:      #FFFFFF;
+
+  --success:        #047857;
+  --warning:        #B45309;
+  --danger:         #B91C1C;
+  --info:           #1D4ED8;
+  --draft:          #6D28D9;
+  --severity-high:  #C2410C;
+
+  --success-subtle: rgba(4,120,87,0.10);
+  --warning-subtle: rgba(180,83,9,0.10);
+  --danger-subtle:  rgba(185,28,28,0.10);
+  --info-subtle:    rgba(29,78,216,0.10);
+  --draft-subtle:   rgba(109,40,217,0.10);
+
+  --diff-add-bg:    rgba(4,120,87,0.10);
+  --diff-del-bg:    rgba(185,28,28,0.10);
+  --focus-ring:     #0F766E;
+  --shadow-popover: 0 8px 24px rgba(16,24,40,0.12);
+}
+
+.dark {
+  /* DARK THEME (default) */
+  --bg-canvas:      #0B0D12;
+  --bg-surface:     #11141B;
+  --bg-elevated:    #171B24;
+  --bg-hover:       #1D222D;
+  --bg-inset:       #0E1117;
+
+  --border-subtle:  #232937;
+  --border-strong:  #333B4D;
+
+  --text-primary:   #E8EBF2;
+  --text-secondary: #A3ACBF;
+  --text-muted:     #8791A6;
+
+  --accent:         #2DD4BF;
+  --accent-hover:   #5EE6D4;
+  --accent-subtle:  rgba(45,212,191,0.12);
+  --on-accent:      #04201C;
+
+  --success:        #34D399;
+  --warning:        #FBBF24;
+  --danger:         #F87171;
+  --info:           #60A5FA;
+  --draft:          #A78BFA;
+  --severity-high:  #FB923C;
+
+  --success-subtle: rgba(52,211,153,0.12);
+  --warning-subtle: rgba(251,191,36,0.12);
+  --danger-subtle:  rgba(248,113,113,0.12);
+  --info-subtle:    rgba(96,165,250,0.12);
+  --draft-subtle:   rgba(167,139,250,0.12);
+
+  --diff-add-bg:    rgba(52,211,153,0.12);
+  --diff-del-bg:    rgba(248,113,113,0.12);
+  --focus-ring:     #5EE6D4;
+  --shadow-popover: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans), Inter, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings: 600 weight only, never 700+ */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  /* Tabular numbers for numbers, times, metrics */
+  .tabular-nums, [data-tabular] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar hide utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+/* ==============================================================================
+   Fleet Microservices Workspace & Liquid Genie Animations
+   ============================================================================== */
+:root {
+  --fleet-bg: #0d0e12;
+  --fleet-panel: #13141a;
+  --fleet-panel2: #171921;
+  --fleet-line: #262930;
+  --fleet-text: #e7e9ee;
+  --fleet-mute: #8b90a0;
+  --fleet-dim: #5c6170;
+  --fleet-prod: #34d399;
+  --fleet-stage: #fbbf24;
+  --fleet-dev: #94a3b8;
+  --fleet-accent: #7c8cff;
+  --fleet-spring: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fleet-slot {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.55s var(--fleet-spring);
+}
+.fleet-slot.collapsed {
+  grid-template-rows: 0fr;
+}
+.fleet-slot > .fleet-si {
+  min-height: 0;
+}
+.fleet-slot.collapsed > .fleet-si {
+  overflow: hidden;
+}
+
+.fleet-card {
+  position: relative;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, var(--fleet-panel2), var(--fleet-panel));
+  border: 1px solid var(--fleet-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  transition: border-color 0.4s var(--fleet-spring), box-shadow 0.5s var(--fleet-spring), transform 0.5s var(--fleet-spring);
+  will-change: transform;
+}
+.fleet-card:not(.open):hover {
+  border-color: #3a3e49;
+  transform: translateY(-1px);
+}
+.fleet-card.open {
+  border-color: #32363f;
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+.fleet-card.flash {
+  animation: fleet-flash 1s var(--fleet-spring);
+}
+@keyframes fleet-flash {
+  0%, 100% { border-color: var(--fleet-line); }
+  30% { border-color: var(--fleet-accent); box-shadow: 0 0 0 4px rgba(124, 140, 255, 0.15); }
+}
+
+.fleet-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--fleet-spring);
+  overflow: hidden;
+}
+.fleet-card.open .fleet-body {
+  grid-template-rows: 1fr;
+}
+.fleet-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.fleet-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 18px 18px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.25s, transform 0.45s var(--fleet-spring);
+}
+.fleet-card.open .fleet-inner {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease 0.08s, transform 0.45s var(--fleet-spring) 0.04s;
+}
+.fleet-card .chevron-icon {
+  transition: transform 0.35s var(--fleet-spring);
+}
+.fleet-card.open .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.fleet-idx.pulse {
+  animation: fleet-pulse 0.6s var(--fleet-spring);
+}
+@keyframes fleet-pulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.06); background: var(--fleet-panel2); border-color: var(--fleet-accent); }
+  100% { transform: scale(1); }
+}
+
+.fleet-ghost {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+  border: 1px dashed #3a3e49;
+  border-radius: 16px;
+  padding: 18px;
+  background: var(--fleet-panel);
+  transform-origin: 50% 100%;
+  animation: fleet-bounce 0.56s 3 both;
+}
+@keyframes fleet-bounce {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  42% { transform: translateY(-38px) scale(0.98, 1.03); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
+  84% { transform: translateY(0) scale(1.02, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+.fleet-enter {
+  animation: fleet-enter 0.7s var(--fleet-spring);
+}
+@keyframes fleet-enter {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Meridian Loading System — GPU-friendly, minimal, reduced-motion aware */
+@keyframes meridian-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(40%) scaleX(0.65);
+  }
+  100% {
+    transform: translateX(220%) scaleX(0.35);
+  }
+}
+
+@keyframes meridian-node-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes meridian-path-flow {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.45;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -180;
+    opacity: 0.45;
+  }
+}
+
+@keyframes meridian-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.meridian-indeterminate-bar {
+  animation: meridian-indeterminate 1.45s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.meridian-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meridian-node-pulse 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.meridian-path-flow {
+  stroke-dasharray: 180;
+  animation: meridian-path-flow 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.meridian-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  animation: meridian-shimmer 1.6s infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meridian-indeterminate-bar,
+  .meridian-node-pulse,
+  .meridian-path-flow,
+  .meridian-shimmer::after {
+    animation: none !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
